@@ -9,32 +9,32 @@ function SVMDiagram() {
   return (
     <svg viewBox="0 0 200 160" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
       {/* Background */}
-      <rect width="200" height="160" fill="#020510" rx="8" />
+      <rect width="200" height="160" fill="#090a0d" rx="8" />
       {/* Region fills */}
       <rect x="0" y="0" width="200" height="160" fill="none" />
-      <polygon points="0,0 200,0 200,160" fill="rgba(59,130,246,0.06)" />
+      <polygon points="0,0 200,0 200,160" fill="rgba(99,102,241,0.06)" />
       <polygon points="0,0 0,160 200,160" fill="rgba(245,158,11,0.06)" />
       {/* Margin lines */}
-      <line x1="30" y1="130" x2="170" y2="30" stroke="rgba(59,130,246,0.25)" strokeWidth="1" strokeDasharray="4,4" />
-      <line x1="50" y1="130" x2="190" y2="30" stroke="rgba(59,130,246,0.15)" strokeWidth="1" strokeDasharray="3,3" />
+      <line x1="30" y1="130" x2="170" y2="30" stroke="rgba(99,102,241,0.25)" strokeWidth="1" strokeDasharray="4,4" />
+      <line x1="50" y1="130" x2="190" y2="30" stroke="rgba(99,102,241,0.15)" strokeWidth="1" strokeDasharray="3,3" />
       {/* Decision boundary */}
-      <line x1="40" y1="130" x2="180" y2="30" stroke="#3b82f6" strokeWidth="2.5" />
+      <line x1="40" y1="130" x2="180" y2="30" stroke="#6366f1" strokeWidth="2" />
       {/* Support vectors — circled */}
-      <circle cx="52" cy="112" r="5" fill="#f59e0b" stroke="#3b82f6" strokeWidth="2" />
-      <circle cx="78" cy="95" r="5" fill="#f59e0b" stroke="#3b82f6" strokeWidth="2" />
-      <circle cx="130" cy="55" r="5" fill="#60a5fa" stroke="#3b82f6" strokeWidth="2" />
+      <circle cx="52" cy="112" r="5" fill="#fcd34d" stroke="#6366f1" strokeWidth="1.5" />
+      <circle cx="78" cy="95" r="5" fill="#fcd34d" stroke="#6366f1" strokeWidth="1.5" />
+      <circle cx="130" cy="55" r="5" fill="#a5b4fc" stroke="#6366f1" strokeWidth="1.5" />
       {/* Other points */}
-      <circle cx="32" cy="125" r="4" fill="#f59e0b" opacity="0.6" />
-      <circle cx="45" cy="140" r="4" fill="#f59e0b" opacity="0.6" />
-      <circle cx="65" cy="118" r="4" fill="#f59e0b" opacity="0.6" />
-      <circle cx="150" cy="40" r="4" fill="#60a5fa" opacity="0.6" />
-      <circle cx="165" cy="55" r="4" fill="#60a5fa" opacity="0.6" />
-      <circle cx="140" cy="35" r="4" fill="#60a5fa" opacity="0.6" />
-      <circle cx="110" cy="68" r="4" fill="#60a5fa" opacity="0.6" />
+      <circle cx="32" cy="125" r="4" fill="#fcd34d" opacity="0.6" />
+      <circle cx="45" cy="140" r="4" fill="#fcd34d" opacity="0.6" />
+      <circle cx="65" cy="118" r="4" fill="#fcd34d" opacity="0.6" />
+      <circle cx="150" cy="40" r="4" fill="#a5b4fc" opacity="0.6" />
+      <circle cx="165" cy="55" r="4" fill="#a5b4fc" opacity="0.6" />
+      <circle cx="140" cy="35" r="4" fill="#a5b4fc" opacity="0.6" />
+      <circle cx="110" cy="68" r="4" fill="#a5b4fc" opacity="0.6" />
       {/* Margin bracket annotation */}
-      <text x="95" y="68" fill="#64748b" fontSize="9" fontFamily="monospace">margin</text>
-      <text x="5" y="15" fill="#3b82f6" fontSize="9" fontFamily="monospace">decision</text>
-      <text x="5" y="25" fill="#3b82f6" fontSize="9" fontFamily="monospace">boundary</text>
+      <text x="95" y="68" fill="#71717a" fontSize="9" fontFamily="monospace">margin</text>
+      <text x="5" y="15" fill="#a5b4fc" fontSize="9" fontFamily="monospace">decision</text>
+      <text x="5" y="25" fill="#a5b4fc" fontSize="9" fontFamily="monospace">boundary</text>
     </svg>
   );
 }
@@ -42,7 +42,7 @@ function SVMDiagram() {
 function KNNDiagram() {
   return (
     <svg viewBox="0 0 200 160" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
-      <rect width="200" height="160" fill="#020510" rx="8" />
+      <rect width="200" height="160" fill="#090a0d" rx="8" />
       {/* Query point */}
       <circle cx="100" cy="80" r="7" fill="#06b6d4" stroke="#fff" strokeWidth="1.5" />
       <text x="108" y="72" fill="#06b6d4" fontSize="9" fontFamily="monospace">query</text>
@@ -74,7 +74,7 @@ function KNNDiagram() {
 function MLPDiagram() {
   return (
     <svg viewBox="0 0 200 160" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
-      <rect width="200" height="160" fill="#020510" rx="8" />
+      <rect width="200" height="160" fill="#090a0d" rx="8" />
       {/* Curved boundary */}
       <path d="M 0,80 C 50,20 150,140 200,80" fill="none" stroke="#6366f1" strokeWidth="2.5" />
       <path d="M 0,80 C 50,20 150,140 200,80 L 200,160 L 0,160 Z" fill="rgba(245,158,11,0.06)" />
@@ -106,7 +106,7 @@ function MLPDiagram() {
 function LogRegDiagram() {
   return (
     <svg viewBox="0 0 200 160" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
-      <rect width="200" height="160" fill="#020510" rx="8" />
+      <rect width="200" height="160" fill="#090a0d" rx="8" />
       {/* Region fills */}
       <polygon points="0,0 200,0 200,60 0,140" fill="rgba(99,102,241,0.07)" />
       <polygon points="0,140 200,60 200,160 0,160" fill="rgba(245,158,11,0.07)" />
@@ -135,7 +135,7 @@ function LogRegDiagram() {
 function RFDiagram() {
   return (
     <svg viewBox="0 0 200 160" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
-      <rect width="200" height="160" fill="#020510" rx="8" />
+      <rect width="200" height="160" fill="#090a0d" rx="8" />
       {/* Grid splits */}
       <line x1="100" y1="0" x2="100" y2="160" stroke="rgba(20,184,166,0.3)" strokeWidth="1" strokeDasharray="3,3" />
       <line x1="0" y1="80" x2="100" y2="80" stroke="rgba(20,184,166,0.3)" strokeWidth="1" strokeDasharray="3,3" />
@@ -175,7 +175,7 @@ const MODEL_DATA = [
     name: "Neural Network",
     subtitle: "Multi-Layer Perceptron",
     icon: "🧠",
-    iconBg: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+    iconBg: "rgba(139, 92, 246, 0.12)",
     badge: "violet",
     tagline: "Universal approximator for arbitrarily complex decision surfaces.",
     overview: `A neural network stacks layers of neurons. Each neuron computes a weighted sum of its inputs and passes it through a non-linear activation function (like ReLU or sigmoid). Chaining these transformations allows the network to learn arbitrarily complex functions — curving, bending, and folding the decision boundary to fit intricate data patterns.`,
@@ -213,7 +213,7 @@ const MODEL_DATA = [
     name: "Support Vector Machine",
     subtitle: "SVM with RBF Kernel",
     icon: "📐",
-    iconBg: "linear-gradient(135deg, #3b82f6, #06b6d4)",
+    iconBg: "rgba(99, 102, 241, 0.12)",
     badge: "blue",
     tagline: "Finds the widest possible margin between classes.",
     overview: `An SVM finds the hyperplane that maximally separates two classes. The key insight: only the points closest to the boundary — the "support vectors" — determine the boundary. Using the kernel trick (RBF by default), SVM implicitly maps points into a higher-dimensional space where a linear separator exists, enabling non-linear decision boundaries.`,
@@ -250,7 +250,7 @@ const MODEL_DATA = [
     name: "K-Nearest Neighbors",
     subtitle: "Instance-Based Learning",
     icon: "🔍",
-    iconBg: "linear-gradient(135deg, #f59e0b, #ef4444)",
+    iconBg: "rgba(245, 158, 11, 0.12)",
     badge: "orange",
     tagline: "Classify by majority vote of your k closest neighbors.",
     overview: `KNN is the simplest classifier: to classify a new point, find the k training points nearest to it (by Euclidean distance) and take a majority vote of their labels. There is no explicit training phase — the algorithm simply memorizes all data. The decision boundary is implicitly defined by the data distribution and is always non-linear.`,
@@ -286,7 +286,7 @@ const MODEL_DATA = [
     name: "Logistic Regression",
     subtitle: "Linear Probabilistic Classifier",
     icon: "⚖️",
-    iconBg: "linear-gradient(135deg, #10b981, #06b6d4)",
+    iconBg: "rgba(16, 185, 129, 0.12)",
     badge: "green",
     tagline: "A linear boundary expressed as a calibrated probability.",
     overview: `Logistic Regression models the probability that a sample belongs to class 1 using the sigmoid function applied to a linear combination of features. It draws a straight (hyperplane) decision boundary and outputs well-calibrated probabilities. Despite the name, it is a classification — not regression — algorithm.`,
@@ -324,7 +324,7 @@ const MODEL_DATA = [
     name: "Random Forest",
     subtitle: "Ensemble of Decision Trees",
     icon: "🌲",
-    iconBg: "linear-gradient(135deg, #14b8a6, #10b981)",
+    iconBg: "rgba(56, 189, 248, 0.12)",
     badge: "cyan",
     tagline: "Ensemble of decorrelated trees — robust, powerful, non-linear.",
     overview: `A Random Forest builds many Decision Trees, each on a random bootstrap sample of the data and a random subset of features (decorrelation). At prediction time, each tree votes and the majority wins. This ensemble strategy dramatically reduces variance compared to a single tree, yielding a powerful non-linear classifier that is hard to overfit in practice.`,
@@ -359,7 +359,7 @@ const MODEL_DATA = [
   },
 ];
 
-const BADGE_COLORS = { blue: "#3b82f6", cyan: "#06b6d4", green: "#10b981", violet: "#8b5cf6", orange: "#f59e0b" };
+const BADGE_COLORS = { blue: "#818cf8", cyan: "#7dd3fc", green: "#6ee7b7", violet: "#a5b4fc", orange: "#fcd34d" };
 
 function ModelCard({ model }) {
   const [tab, setTab] = useState("overview");
@@ -369,18 +369,18 @@ function ModelCard({ model }) {
     <div className="model-card fade-up">
       {/* Header */}
       <div className="model-card-header">
-        <div className="model-icon" style={{ background: model.iconBg, fontFamily: "var(--font-mono)", fontSize: "11px", fontWeight: 700, letterSpacing: "-0.02em", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="model-icon" style={{ background: model.iconBg, border: "1px solid rgba(255,255,255,0.08)", fontFamily: "var(--font-mono)", fontSize: "11px", fontWeight: 600, letterSpacing: "-0.02em", color: "#ededef", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {model.id.toUpperCase().slice(0, 3)}
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "3px" }}>
-            <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.05rem", fontWeight: 700, color: "#fff", letterSpacing: "-0.02em" }}>
+            <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.05rem", fontWeight: 650, color: "#ededef", letterSpacing: "-0.02em" }}>
               {model.name}
             </h3>
             <span className={`alpha-badge ${model.badge}`}>{model.id.toUpperCase()}</span>
           </div>
           <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", fontFamily: "var(--font-display)" }}>{model.subtitle}</div>
-          <div style={{ marginTop: "6px", fontSize: "0.8rem", color: "#94a3b8", fontStyle: "italic", lineHeight: 1.4 }}>
+          <div style={{ marginTop: "6px", fontSize: "0.8rem", color: "var(--text-muted)", lineHeight: 1.4 }}>
             "{model.tagline}"
           </div>
         </div>
@@ -510,14 +510,14 @@ export default function ModelsPage() {
       </div>
 
       {/* Comparison quick-ref */}
-      <div className="glass-panel" style={{ padding: "20px 24px", marginBottom: "32px" }}>
-        <div style={{ fontSize: "0.72rem", color: "var(--alpha-cyan)", fontFamily: "var(--font-display)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "14px" }}>
+      <div className="glass-panel" style={{ padding: "20px 24px", marginBottom: "28px" }}>
+        <div style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontFamily: "var(--font-display)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "14px" }}>
           Quick Comparison
         </div>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}>
             <thead>
-              <tr style={{ color: "var(--text-muted)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+              <tr style={{ color: "var(--text-muted)", borderBottom: "1px solid var(--border-glass)" }}>
                 <th style={{ textAlign: "left", padding: "8px 12px", fontWeight: 600 }}>Model</th>
                 <th style={{ textAlign: "center", padding: "8px 12px", fontWeight: 600 }}>Boundary</th>
                 <th style={{ textAlign: "center", padding: "8px 12px", fontWeight: 600 }}>Train Speed</th>
@@ -533,11 +533,11 @@ export default function ModelsPage() {
                 { name: "LogReg", boundary: "Linear", train: "Fast", interp: "Yes", overfit: "Low" },
                 { name: "Rand. Forest", boundary: "Non-linear", train: "Medium", interp: "Partial", overfit: "Very Low" },
               ].map((row, i) => (
-                <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,0.03)", transition: "background 0.2s" }}
-                  onMouseEnter={e => e.currentTarget.style.background = "rgba(59,130,246,0.04)"}
+                <tr key={i} style={{ borderBottom: "1px solid var(--border-subtle)", transition: "background 0.15s" }}
+                  onMouseEnter={e => e.currentTarget.style.background = "rgba(255,255,255,0.02)"}
                   onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                  <td style={{ padding: "9px 12px", color: "#e2e8f0", fontWeight: 500 }}>{row.name}</td>
-                  <td style={{ padding: "9px 12px", textAlign: "center", color: row.boundary === "Linear" ? "#6ee7b7" : "#a5f3fc" }}>{row.boundary}</td>
+                  <td style={{ padding: "9px 12px", color: "#ededef", fontWeight: 500 }}>{row.name}</td>
+                  <td style={{ padding: "9px 12px", textAlign: "center", color: row.boundary === "Linear" ? "#6ee7b7" : "#c4b5fd" }}>{row.boundary}</td>
                   <td style={{ padding: "9px 12px", textAlign: "center", color: row.train === "Slow" ? "#fca5a5" : row.train === "Fast" || row.train === "Instant" ? "#6ee7b7" : "#fcd34d" }}>{row.train}</td>
                   <td style={{ padding: "9px 12px", textAlign: "center", color: row.interp === "Yes" ? "#6ee7b7" : row.interp === "No" ? "#fca5a5" : "#fcd34d" }}>{row.interp}</td>
                   <td style={{ padding: "9px 12px", textAlign: "center", color: row.overfit === "High" ? "#fca5a5" : row.overfit === "Low" || row.overfit === "Very Low" ? "#6ee7b7" : "#fcd34d" }}>{row.overfit}</td>

@@ -21,7 +21,7 @@ const MODEL_META = {
     name: "Neural Network (MLP)",
     boundaryType: "Non-linear",
     badge: "violet",
-    color: "#8b5cf6",
+    color: "#a5b4fc",
     shortDesc: "Stacked layers of neurons learning non-linear patterns via backpropagation.",
     formula: "aˡ = σ(Wˡ·aˡ⁻¹ + bˡ)",
     hoverHint: "Boundary curves due to cascaded non-linear activations across all layers.",
@@ -30,7 +30,7 @@ const MODEL_META = {
     name: "Support Vector Machine",
     boundaryType: "Non-linear (RBF)",
     badge: "blue",
-    color: "#3b82f6",
+    color: "#818cf8",
     shortDesc: "Finds the hyperplane with maximum margin between classes.",
     formula: "f(x) = sign(Σαᵢyᵢ K(xᵢ,x) + b)",
     hoverHint: "Lines show the 3 nearest support vectors that anchor the margin.",
@@ -39,7 +39,7 @@ const MODEL_META = {
     name: "K-Nearest Neighbors",
     boundaryType: "Non-linear (Voronoi)",
     badge: "orange",
-    color: "#f59e0b",
+    color: "#fcd34d",
     shortDesc: "Classifies by majority vote of the k closest training points.",
     formula: "ŷ = majority vote of k-NN",
     hoverHint: "Lines connect your cursor to the 3 nearest neighbors casting votes.",
@@ -48,7 +48,7 @@ const MODEL_META = {
     name: "Logistic Regression",
     boundaryType: "Linear",
     badge: "green",
-    color: "#10b981",
+    color: "#6ee7b7",
     shortDesc: "Models P(class=1|x) via sigmoid of a linear combination of features.",
     formula: "P(y=1|x) = σ(w₀x₀ + w₁x₁ + b)",
     hoverHint: "The glowing line is where P=0.5 — the exact decision boundary.",
@@ -57,7 +57,7 @@ const MODEL_META = {
     name: "Random Forest",
     boundaryType: "Non-linear (axis-aligned)",
     badge: "cyan",
-    color: "#06b6d4",
+    color: "#7dd3fc",
     shortDesc: "Ensemble of decision trees, each voting on the majority class.",
     formula: "ŷ = majority{T₁(x), T₂(x), …, Tₙ(x)}",
     hoverHint: "The highlighted rectangle shows the decision cell your cursor is in.",
@@ -213,9 +213,15 @@ export default function TrainingPanel({ title, onStateChange }) {
       setAccuracy(newData.accuracy);
       accuracyHistory.current.push(newData.accuracy);
       if (accuracyHistory.current.length > 5) accuracyHistory.current.shift();
-      if (["mlp", "rf"].includes(newData.model_name || model)) {
-        if (accuracyHistory.current.length === 5 && new Set(accuracyHistory.current).size === 1) {
-          setStatus("Converged");
+      const currentModel = newData.model_name || model;
+      const isFinished = newData.is_finished || (newData.epoch + 1 >= (newData.total_epochs || 1));
+      if (["mlp", "rf", "logreg"].includes(currentModel)) {
+        if (isFinished) {
+          if (accuracyHistory.current.length === 5 && new Set(accuracyHistory.current).size === 1) {
+            setStatus("Converged");
+          } else {
+            setStatus("Completed");
+          }
         } else {
           setStatus("Learning...");
         }
@@ -280,10 +286,10 @@ export default function TrainingPanel({ title, onStateChange }) {
         if (p > 0.48 && p < 0.52) {
           r = 255; g = 255; b = 255;
         } else {
-          // Blue → (uncertainty gray) → Amber
-          r = Math.round(245 + p * (59 - 245));
-          g = Math.round(158 + p * (130 - 158));
-          b = Math.round(11  + p * (246 - 11));
+          // Amber (#f59e0b: 245, 158, 11) to Indigo (#6366f1: 99, 102, 241)
+          r = Math.round(245 + p * (99 - 245));
+          g = Math.round(158 + p * (102 - 158));
+          b = Math.round(11  + p * (241 - 11));
         }
         imgData.data[idx] = r;
         imgData.data[idx + 1] = g;
@@ -329,7 +335,7 @@ export default function TrainingPanel({ title, onStateChange }) {
           ctx.globalAlpha = dimmed ? 0.12 : 1.0;
           ctx.beginPath();
           ctx.arc(x, y, 4.5, 0, 2 * Math.PI);
-          ctx.fillStyle = lbls[i] === 0 ? "#f59e0b" : "#3b82f6";
+          ctx.fillStyle = lbls[i] === 0 ? "#f59e0b" : "#6366f1";
           ctx.fill();
           if (!dimmed && af && category === af) {
             const pulse = (Math.sin(Date.now() / 100) + 1) / 2;
@@ -344,8 +350,8 @@ export default function TrainingPanel({ title, onStateChange }) {
             ctx.shadowColor = "#ef4444";
             ctx.shadowBlur = 5 + pulse * 5;
           } else if (!dimmed) {
-            ctx.strokeStyle = "rgba(255,255,255,0.6)";
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "rgba(255,255,255,0.7)";
+            ctx.lineWidth = 1.2;
             ctx.shadowBlur = 0;
           }
           ctx.stroke();
@@ -364,16 +370,16 @@ export default function TrainingPanel({ title, onStateChange }) {
             ctx.beginPath();
             ctx.moveTo(hp.cx, hp.cy);
             ctx.lineTo(sv.sx, sv.sy);
-            ctx.strokeStyle = "rgba(59,130,246,0.5)";
+            ctx.strokeStyle = "rgba(99,102,241,0.5)";
             ctx.lineWidth = 1.5;
             ctx.setLineDash([4, 4]);
             ctx.stroke();
             ctx.setLineDash([]);
             ctx.beginPath();
             ctx.arc(sv.sx, sv.sy, 6, 0, 2 * Math.PI);
-            ctx.strokeStyle = "#3b82f6";
-            ctx.shadowColor = "#3b82f6";
-            ctx.shadowBlur = 10;
+            ctx.strokeStyle = "#6366f1";
+            ctx.shadowColor = "#6366f1";
+            ctx.shadowBlur = 8;
             ctx.lineWidth = 2;
             ctx.stroke();
             ctx.shadowBlur = 0;
@@ -392,7 +398,7 @@ export default function TrainingPanel({ title, onStateChange }) {
             ctx.beginPath();
             ctx.moveTo(hp.cx, hp.cy);
             ctx.lineTo(nx, ny);
-            ctx.strokeStyle = lbls[neighbor.idx] === 0 ? `rgba(245,158,11,${opacity})` : `rgba(59,130,246,${opacity})`;
+            ctx.strokeStyle = lbls[neighbor.idx] === 0 ? `rgba(245,158,11,${opacity})` : `rgba(99,102,241,${opacity})`;
             ctx.lineWidth = 1.5;
             ctx.setLineDash([2, 4]);
             ctx.stroke();
@@ -400,10 +406,10 @@ export default function TrainingPanel({ title, onStateChange }) {
           });
         }
         if (m === "rf" && hp) {
-          ctx.fillStyle = "rgba(6,182,212,0.06)";
+          ctx.fillStyle = "rgba(255,255,255,0.03)";
           ctx.fillRect(hp.cx - 25, hp.cy - 25, 50, 50);
-          ctx.strokeStyle = "rgba(6,182,212,0.7)";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = "rgba(255,255,255,0.25)";
+          ctx.lineWidth = 1.5;
           ctx.strokeRect(hp.cx - 25, hp.cy - 25, 50, 50);
         }
         if (m === "logreg" && hp && md?.weights) {
@@ -414,20 +420,20 @@ export default function TrainingPanel({ title, onStateChange }) {
           ctx.beginPath();
           ctx.moveTo(cx1, cy1);
           ctx.lineTo(cx2, cy2);
-          ctx.strokeStyle = "rgba(255,255,255,0.9)";
-          ctx.lineWidth = 2.5;
-          ctx.shadowColor = "#fff";
-          ctx.shadowBlur = 8;
+          ctx.strokeStyle = "rgba(255,255,255,0.85)";
+          ctx.lineWidth = 2;
+          ctx.shadowColor = "rgba(255,255,255,0.4)";
+          ctx.shadowBlur = 6;
           ctx.stroke();
           ctx.shadowBlur = 0;
         }
         if (m === "mlp" && hp) {
           ctx.beginPath();
           ctx.arc(hp.cx, hp.cy, 30, 0, 2 * Math.PI);
-          ctx.fillStyle = "rgba(139,92,246,0.06)";
+          ctx.fillStyle = "rgba(255,255,255,0.03)";
           ctx.fill();
-          ctx.strokeStyle = "rgba(139,92,246,0.3)";
-          ctx.lineWidth = 3;
+          ctx.strokeStyle = "rgba(255,255,255,0.18)";
+          ctx.lineWidth = 2;
           ctx.stroke();
         }
         if (isDragging.current && dragTargetIndex.current !== null) {
@@ -598,7 +604,7 @@ export default function TrainingPanel({ title, onStateChange }) {
   const meta = MODEL_META[model] || {};
   const datasetDef = DATASET_DEFS[dataset];
   const currentStatus = accuracy ? status : "Idle";
-  const statusColor = currentStatus === "Converged" || currentStatus === "Done" ? "#10b981" : currentStatus === "Learning..." ? "#f59e0b" : currentStatus === "Initializing..." ? "#3b82f6" : "var(--text-muted)";
+  const statusColor = currentStatus === "Converged" || currentStatus === "Done" || currentStatus === "Completed" ? "#10b981" : currentStatus === "Learning..." ? "#f59e0b" : currentStatus === "Initializing..." ? "#3b82f6" : "var(--text-muted)";
 
   // Cell click handler
   const handleCellClick = (category) => {
@@ -641,7 +647,7 @@ export default function TrainingPanel({ title, onStateChange }) {
           <button className="btn-train" onClick={startTraining}>Run</button>
           <button
             className="btn-train"
-            style={{ background: "rgba(255,255,255,0.06)", boxShadow: "none", border: "1px solid rgba(255,255,255,0.1)" }}
+            style={{ background: "rgba(255,255,255,0.04)", boxShadow: "none", border: "1px solid rgba(255,255,255,0.08)", color: accuracy ? "#ededef" : "var(--text-muted)" }}
             onClick={saveExperiment}
             disabled={!accuracy}
           >
@@ -676,7 +682,7 @@ export default function TrainingPanel({ title, onStateChange }) {
               </optgroup>
             )}
           </select>
-          <label className="btn-train" style={{ background: "rgba(255,255,255,0.06)", cursor: "pointer", textAlign: "center", boxShadow: "none", border: "1px solid rgba(255,255,255,0.1)", fontSize: "0.8rem", padding: "9px 12px" }}>
+          <label className="btn-train" style={{ background: "rgba(255,255,255,0.04)", cursor: "pointer", textAlign: "center", boxShadow: "none", border: "1px solid rgba(255,255,255,0.08)", color: "var(--text-muted)", fontSize: "0.8rem", padding: "8px 12px" }}>
             {uploadStatus || "↑ CSV"}
             <input type="file" accept=".csv" style={{ display: "none" }} onChange={handleFileUpload} />
           </label>
@@ -726,8 +732,9 @@ export default function TrainingPanel({ title, onStateChange }) {
                 <span>Status</span>
               </div>
               <div className="metric-explain">
-                {currentStatus === "Learning..." && "Weights are updating each epoch via gradient descent."}
-                {currentStatus === "Converged" && "Loss has plateaued — no more improvement expected."}
+                {currentStatus === "Learning..." && "Weights/trees are updating each epoch."}
+                {currentStatus === "Converged" && "Training complete: Loss and accuracy stabilized."}
+                {currentStatus === "Completed" && "Training complete: Reached target epochs."}
                 {currentStatus === "Done" && "Non-iterative model: fits in a single pass."}
                 {currentStatus === "Idle" && "Press Run to start training."}
                 {currentStatus === "Initializing..." && "Building the model and loading data..."}
@@ -798,18 +805,18 @@ export default function TrainingPanel({ title, onStateChange }) {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "3px" }}>
                 <span style={{ color: "var(--text-muted)" }}>Prediction:</span>
-                <span style={{ color: hoverPos.prediction === 0 ? "#f59e0b" : "#3b82f6", fontWeight: 700 }}>
+                <span style={{ color: hoverPos.prediction === 0 ? "#fcd34d" : "#a5b4fc", fontWeight: 600 }}>
                   {hoverPos.prediction === 0 ? "Amber (0)" : "Blue (1)"}
                 </span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
                 <span style={{ color: "var(--text-muted)" }}>Confidence:</span>
-                <span style={{ color: hoverPos.confidence < 30 ? "#f59e0b" : "#10b981", fontFamily: "var(--font-mono)" }}>
+                <span style={{ color: hoverPos.confidence < 30 ? "#fcd34d" : "#6ee7b7", fontFamily: "var(--font-mono)" }}>
                   {hoverPos.confidence}%
                 </span>
               </div>
-              <div style={{ color: "#93c5fd", fontSize: "11px", lineHeight: 1.5, marginBottom: "5px" }}>{hoverPos.uncertaintyInsight}</div>
-              <div style={{ color: "#a5f3fc", fontSize: "11px", lineHeight: 1.5, borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: "5px" }}>{hoverPos.modelInsights}</div>
+              <div style={{ color: "var(--text-muted)", fontSize: "11px", lineHeight: 1.5, marginBottom: "5px" }}>{hoverPos.uncertaintyInsight}</div>
+              <div style={{ color: "#d4d4d8", fontSize: "11px", lineHeight: 1.5, borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: "5px" }}>{hoverPos.modelInsights}</div>
             </div>
           )}
 
@@ -817,18 +824,19 @@ export default function TrainingPanel({ title, onStateChange }) {
           {hoverPos?.mathContext && !activeFilter && (
             <div style={{
               position: "absolute",
-              left: hoverPos.cx > hoverPos.cWidth / 2 ? hoverPos.cx - 250 : hoverPos.cx + 18,
-              top: hoverPos.cy > hoverPos.cHeight / 2 ? hoverPos.cy - 360 : hoverPos.cy + 200,
-              width: "240px",
-              background: "rgba(5,8,18,0.92)",
+              left: hoverPos.cx > hoverPos.cWidth / 2 ? hoverPos.cx - 240 : hoverPos.cx + 16,
+              top: hoverPos.cy > hoverPos.cHeight / 2 ? hoverPos.cy - 340 : hoverPos.cy + 190,
+              width: "230px",
+              background: "#121316",
               backdropFilter: "blur(12px)",
-              border: "1px solid rgba(6,182,212,0.3)",
-              borderRadius: "10px",
-              padding: "10px 14px",
+              border: "1px solid rgba(255,255,255,0.12)",
+              borderRadius: "8px",
+              padding: "10px 12px",
               pointerEvents: "none",
               zIndex: 11,
+              boxShadow: "0 12px 32px rgba(0, 0, 0, 0.7)",
             }}>
-              <div style={{ fontSize: "0.65rem", color: "var(--alpha-cyan)", fontWeight: 700, letterSpacing: "0.1em", marginBottom: "7px", fontFamily: "var(--font-display)", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.06em", marginBottom: "6px", fontFamily: "var(--font-display)", textTransform: "uppercase" }}>
                 Live Math
               </div>
               <div className="formula-block" style={{ marginBottom: "8px", fontSize: "11px", display: "block" }}>
@@ -837,9 +845,9 @@ export default function TrainingPanel({ title, onStateChange }) {
               {hoverPos.mathContext.rows.map((r, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", marginBottom: "4px" }}>
                   <span style={{ color: "var(--text-muted)" }}>{r.label}</span>
-                  <span style={{ color: "#e0e8ff", fontFamily: "var(--font-mono)" }}>
+                  <span style={{ color: "#ededef", fontFamily: "var(--font-mono)" }}>
                     {r.value}
-                    {r.vote && <span style={{ color: r.vote === "Amber" ? "#f59e0b" : "#3b82f6", marginLeft: "4px" }}>({r.vote})</span>}
+                    {r.vote && <span style={{ color: r.vote === "Amber" ? "#fcd34d" : "#a5b4fc", marginLeft: "4px" }}>({r.vote})</span>}
                   </span>
                 </div>
               ))}
@@ -994,14 +1002,14 @@ export default function TrainingPanel({ title, onStateChange }) {
                   <XAxis dataKey="epoch" tick={{ fill: "var(--text-muted)", fontSize: 9 }} stroke="none" />
                   <YAxis tick={{ fill: "var(--text-muted)", fontSize: 9 }} stroke="none" width={28} />
                   <Tooltip
-                    contentStyle={{ background: "#0d1426", border: "1px solid rgba(59,130,246,0.3)", borderRadius: "8px", fontSize: "11px", color: "#fff" }}
+                    contentStyle={{ background: "#141518", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "6px", fontSize: "11px", color: "#ededef" }}
                     labelFormatter={(v) => `Epoch ${v}`}
                   />
-                  <Line type="monotone" dataKey="loss" stroke="var(--alpha-blue)" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="loss" stroke="#ededef" strokeWidth={1.5} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
               <div className="loss-explain">
-                <strong style={{ color: "#93c5fd" }}>Cross-entropy loss</strong> measures how wrong the model's probability estimates are. Each epoch, backpropagation nudges all weights to reduce this value. A smooth downward curve = healthy learning. A plateau = convergence. A spike = unstable learning rate.
+                <strong style={{ color: "#ededef" }}>Cross-entropy loss</strong> measures how wrong the model's probability estimates are. Each epoch, backpropagation nudges all weights to reduce this value. A smooth downward curve = healthy learning. A plateau = convergence. A spike = unstable learning rate.
               </div>
             </div>
           )}

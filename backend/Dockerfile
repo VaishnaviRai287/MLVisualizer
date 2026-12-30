@@ -17,5 +17,4 @@ COPY . .
 
 EXPOSE 8000
 
-# Only migrate then start — collectstatic removed (pure API/WS backend, no static files needed)
-CMD ["sh", "-c", "python manage.py migrate --noinput && daphne -b 0.0.0.0 -p ${PORT:-8000} backend.asgi:application"]
+CMD ["sh", "-c", "mkdir -p data media staticfiles && python manage.py migrate --noinput && daphne -b 0.0.0.0 -p ${PORT:-8000} backend.asgi:application"]

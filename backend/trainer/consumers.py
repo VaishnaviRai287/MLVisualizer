@@ -8,8 +8,9 @@ from sklearn.datasets import make_moons, make_circles, make_blobs
 from sklearn.neural_network import MLPClassifier
 from sklearn.svm import SVC
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import SGDClassifier
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import log_loss
 from channels.db import database_sync_to_async
 from .models import CustomDataset
 import pandas as pd
@@ -45,7 +46,6 @@ def get_custom_dataset(name):
         y = df[target_col].values
         
         # Normalize Data to prevent visual scaling destruction
-        import numpy as np
         if X.std(axis=0).all() != 0:
             X = (X - X.mean(axis=0)) / X.std(axis=0)
         
@@ -56,28 +56,46 @@ def get_custom_dataset(name):
 # 🤖 Model factory
 def get_model(name):
     if name == "mlp":
-        return MLPClassifier(hidden_layer_sizes=(10,), warm_start=True, max_iter=1)
+        return MLPClassifier(hidden_layer_sizes=(10,), warm_start=True, max_iter=1, random_state=42)
 
     elif name == "svm":
-        return SVC(probability=True)
+        return SVC(kernel="linear", probability=True, random_state=42)
 
     elif name == "rf":
-        return RandomForestClassifier(n_estimators=1, warm_start=True)
+        return RandomForestClassifier(n_estimators=1, warm_start=True, random_state=42)
 
     elif name == "logreg":
-        return LogisticRegression()
+        return SGDClassifier(loss="log_loss", warm_start=True, max_iter=1, tol=None, learning_rate="constant", eta0=0.1, random_state=42)
 
     elif name == "knn":
         return KNeighborsClassifier(n_neighbors=5)
 
     else:
-        return MLPClassifier(hidden_layer_sizes=(10,), warm_start=True, max_iter=1)
+        return MLPClassifier(hidden_layer_sizes=(10,), warm_start=True, max_iter=1, random_state=42)
+
+
+# 📉 Compute true loss (cross-entropy / zero-one)
+def compute_loss(model, X, y):
+    try:
+        if hasattr(model, "loss_") and model.loss_ is not None:
+            return float(model.loss_)
+        if hasattr(model, "predict_proba"):
+            probs = model.predict_proba(X)
+            unique_classes = np.unique(y)
+            if len(unique_classes) >= 2:
+                return float(log_loss(y, probs, labels=unique_classes))
+        return float(1.0 - model.score(X, y))
+    except Exception:
+        try:
+            return float(1.0 - model.score(X, y))
+        except Exception:
+            return 0.0
 
 
 # 🧠 Decision boundary
 def compute_boundary(model, X):
-    x_min, x_max = X[:, 0].min() - 0.5, X[:, 0].max() + 0.5
-    y_min, y_max = X[:, 1].min() - 0.5, X[:, 1].max() + 0.5
+    x_min, x_max = float(X[:, 0].min() - 0.5), float(X[:, 0].max() + 0.5)
+    y_min, y_max = float(X[:, 1].min() - 0.5), float(X[:, 1].max() + 0.5)
 
     xx, yy = np.meshgrid(
         np.linspace(x_min, x_max, 100),
@@ -86,7 +104,11 @@ def compute_boundary(model, X):
 
     grid = np.c_[xx.ravel(), yy.ravel()]
     if hasattr(model, "predict_proba"):
-        preds = model.predict_proba(grid)[:, 1] # Probability of Class 1
+        probs = model.predict_proba(grid)
+        if probs.shape[1] > 1:
+            preds = probs[:, 1]
+        else:
+            preds = probs[:, 0]
     else:
         preds = model.predict(grid)
 
@@ -150,7 +172,10 @@ class TrainConsumer(AsyncWebsocketConsumer):
 
     async def _run_training_loop(self, epochs, is_update=False):
         try:
-            for epoch in range(epochs):
+            is_iterative = self.model_name in ["mlp", "rf", "logreg"] and not is_update
+            total_loop_epochs = epochs if is_iterative else 1
+
+            for epoch in range(total_loop_epochs):
                 if self.model_name == "mlp":
                     self.model.fit(self.X, self.y)
                     loss = self.model.loss_
@@ -158,38 +183,44 @@ class TrainConsumer(AsyncWebsocketConsumer):
                     if not is_update:
                         self.model.n_estimators = epoch + 1
                     self.model.fit(self.X, self.y)
-                    loss = self.model.score(self.X, self.y)
+                    loss = compute_loss(self.model, self.X, self.y)
+                elif self.model_name == "logreg":
+                    self.model.fit(self.X, self.y)
+                    loss = compute_loss(self.model, self.X, self.y)
                 else:
-                    if epoch == 0:
-                        self.model.fit(self.X, self.y)
-                    else:
-                        break
-                    loss = self.model.score(self.X, self.y)
+                    self.model.fit(self.X, self.y)
+                    loss = compute_loss(self.model, self.X, self.y)
 
-                real_total_epochs = epochs if self.model_name in ["mlp", "rf"] and not is_update else 1
+                real_total_epochs = epochs if is_iterative else 1
 
                 boundary = compute_boundary(self.model, self.X)
-                accuracy = self.model.score(self.X, self.y)
+                accuracy = float(self.model.score(self.X, self.y))
 
                 metadata = {}
                 if self.model_name == "svm":
                     if hasattr(self.model, "support_vectors_"):
                         metadata["support_vectors"] = self.model.support_vectors_.tolist()
+                    if hasattr(self.model, "coef_") and hasattr(self.model, "intercept_"):
+                        metadata["weights"] = self.model.coef_[0].tolist()
+                        metadata["bias"] = float(self.model.intercept_[0])
                 elif self.model_name == "logreg":
                     if hasattr(self.model, "coef_") and hasattr(self.model, "intercept_"):
                         metadata["weights"] = self.model.coef_[0].tolist()
-                        metadata["bias"] = self.model.intercept_[0]
+                        metadata["bias"] = float(self.model.intercept_[0])
 
-                x_min, x_max = self.X[:, 0].min() - 0.5, self.X[:, 0].max() + 0.5
-                y_min, y_max = self.X[:, 1].min() - 0.5, self.X[:, 1].max() + 0.5
+                x_min, x_max = float(self.X[:, 0].min() - 0.5), float(self.X[:, 0].max() + 0.5)
+                y_min, y_max = float(self.X[:, 1].min() - 0.5), float(self.X[:, 1].max() + 0.5)
 
                 if not is_update:
                     await asyncio.sleep(0.15)
 
+                is_finished = (epoch + 1 >= total_loop_epochs)
                 await self.send(text_data=json.dumps({
                     "action": "update" if is_update else "train",
+                    "model_name": self.model_name,
                     "epoch": epoch,
                     "total_epochs": real_total_epochs,
+                    "is_finished": is_finished,
                     "loss": float(loss),
                     "boundary": boundary,
                     "accuracy": accuracy,
@@ -201,3 +232,5 @@ class TrainConsumer(AsyncWebsocketConsumer):
                 }))
         except asyncio.CancelledError:
             pass
+        except Exception as e:
+            print(f"Error in training loop: {e}")

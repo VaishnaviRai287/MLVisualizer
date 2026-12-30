@@ -34,8 +34,8 @@ function Navbar() {
   return (
     <nav className="alpha-navbar">
       <NavLink to="/lab" className="alpha-logo" style={{ textDecoration: "none" }}>
-        <div className="alpha-logo-mark">M</div>
-        <span>ML Lab</span>
+        <div className="alpha-logo-mark">ML</div>
+        <span>Visualizer</span>
       </NavLink>
 
       <div className="nav-links">
@@ -59,19 +59,19 @@ function Navbar() {
         <button
           onClick={handleLogout}
           style={{
-            background: "rgba(239,68,68,0.1)",
-            border: "1px solid rgba(239,68,68,0.2)",
-            color: "#f87171",
-            padding: "5px 14px",
-            borderRadius: "8px",
+            background: "rgba(255,255,255,0.04)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            color: "var(--text-muted)",
+            padding: "5px 12px",
+            borderRadius: "6px",
             fontSize: "0.8rem",
             cursor: "pointer",
             fontFamily: "var(--font-display)",
-            fontWeight: 500,
-            transition: "all 0.2s",
+            fontWeight: 450,
+            transition: "all 0.15s",
           }}
-          onMouseEnter={e => { e.target.style.background = "rgba(239,68,68,0.2)"; e.target.style.borderColor = "rgba(239,68,68,0.4)"; }}
-          onMouseLeave={e => { e.target.style.background = "rgba(239,68,68,0.1)"; e.target.style.borderColor = "rgba(239,68,68,0.2)"; }}
+          onMouseEnter={e => { e.target.style.background = "rgba(239,68,68,0.1)"; e.target.style.borderColor = "rgba(239,68,68,0.25)"; e.target.style.color = "#fca5a5"; }}
+          onMouseLeave={e => { e.target.style.background = "rgba(255,255,255,0.04)"; e.target.style.borderColor = "rgba(255,255,255,0.08)"; e.target.style.color = "var(--text-muted)"; }}
         >
           Logout
         </button>
@@ -155,12 +155,12 @@ function ComparisonEngine({ a, b }) {
   return (
     <div className="comparison-engine">
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "18px" }}>
-        <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 700, color: "#fff" }}>
+        <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "0.95rem", fontWeight: 600, color: "#ededef" }}>
           Comparison Engine
         </h3>
         <button
           onClick={() => setExpanded(!expanded)}
-          style={{ background: "rgba(139,92,246,0.12)", border: "1px solid rgba(139,92,246,0.25)", color: "#a78bfa", padding: "4px 14px", borderRadius: "8px", fontSize: "0.78rem", cursor: "pointer", fontFamily: "var(--font-display)" }}
+          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "var(--text-muted)", padding: "4px 12px", borderRadius: "6px", fontSize: "0.78rem", cursor: "pointer", fontFamily: "var(--font-display)", transition: "all 0.15s" }}
         >
           {expanded ? "Collapse" : "Expand Details"}
         </button>
@@ -168,22 +168,22 @@ function ComparisonEngine({ a, b }) {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "18px" }}>
         {[
-          { label: "Model A", data: a, color: "#3b82f6" },
-          { label: "Model B", data: b, color: "#06b6d4" },
+          { label: "Model A", data: a, color: "#a5b4fc" },
+          { label: "Model B", data: b, color: "#fcd34d" },
         ].map(({ label, data, color }) => (
-          <div key={label} style={{ background: "rgba(0,0,0,0.2)", borderRadius: "12px", padding: "14px 16px", border: `1px solid ${color}22` }}>
-            <div style={{ fontSize: "0.72rem", color, fontFamily: "var(--font-display)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "8px" }}>{label}</div>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.88rem", color: "#fff", marginBottom: "4px" }}>{data.model?.toUpperCase()}</div>
+          <div key={label} style={{ background: "rgba(255,255,255,0.02)", borderRadius: "8px", padding: "14px 16px", border: "1px solid var(--border-glass)" }}>
+            <div style={{ fontSize: "0.72rem", color, fontFamily: "var(--font-display)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "6px" }}>{label}</div>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.88rem", color: "#ededef", marginBottom: "4px", fontWeight: 600 }}>{data.model?.toUpperCase()}</div>
             <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>{data.dataset} · {(data.accuracy * 100).toFixed(1)}%</div>
           </div>
         ))}
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
         {insights.map((ins, i) => (
           <div key={i}>
             <div className="comparison-insight" style={{
-              borderLeftColor: ins.type === "warning" ? "var(--warning)" : ins.type === "tip" ? "var(--success)" : ins.type === "explain" ? "var(--alpha-cyan)" : "var(--alpha-violet)"
+              borderLeftColor: ins.type === "warning" ? "var(--warning)" : ins.type === "tip" ? "var(--success)" : ins.type === "explain" ? "var(--alpha-blue)" : "rgba(255,255,255,0.2)"
             }}>
               {ins.text}
             </div>
@@ -210,7 +210,7 @@ function LabPage() {
   return (
     <div className="app-container">
       <div className="page-hero">
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
           <span className="alpha-badge blue">Side-by-Side</span>
           <span className="alpha-badge cyan">Real-Time</span>
           <span className="alpha-badge green">Interactive</span>
@@ -219,7 +219,7 @@ function LabPage() {
         <p className="page-hero-sub">
           Train two models simultaneously and watch their decision boundaries evolve in real time. Hover the canvas to probe the math at any point. Click confusion matrix cells to spotlight specific prediction types.
           <br />
-          <span style={{ color: "var(--alpha-cyan)" }}>Drag any data point</span> to see how the model adapts on the fly.
+          <span style={{ color: "#ededef", fontWeight: 500 }}>Drag any data point</span> to see how the model adapts on the fly.
         </p>
       </div>
 

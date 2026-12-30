@@ -18,7 +18,24 @@ Rather than returning passive text explanations, this platform dynamically rende
 * **Backend**: Django Data Pipeline, Django REST Framework, SimpleJWT Auth
 * **Machine Learning**: Scikit-learn, Pandas
 
-## Run Globally
+## 🐳 Run with Docker (Recommended)
+
+Run the entire stack (React frontend, Django Channels backend, and Redis) with one command:
+
+```bash
+docker compose up -d --build
+```
+
+- **Frontend**: [http://localhost:3000](http://localhost:3000)
+- **Backend API & WebSockets**: [http://localhost:8000](http://localhost:8000)
+- **Health Check**: [http://localhost:8000/health/](http://localhost:8000/health/)
+
+To stop the containers:
+```bash
+docker compose down
+```
+
+## Run Manually (Local Development)
 *Requires Python 3+ and Node JS (v18+).*
 
 ```bash
@@ -35,3 +52,4 @@ cd frontend
 npm install
 npm run dev
 ```
+

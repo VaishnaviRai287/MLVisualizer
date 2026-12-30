@@ -1,0 +1,17 @@
+__pycache__
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+ENV/
+.env
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+.git
+.gitignore
+.DS_Store
+*.log
