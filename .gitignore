@@ -1,21 +1,40 @@
 # Node
 node_modules/
 dist/
+dist-ssr/
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 venv/
+.venv/
 env/
+*.egg-info/
+.pytest_cache/
 
 # Django
 db.sqlite3
+db.sqlite3-journal
+*.sqlite3
 media/
 backend/media/
+staticfiles/
+backend/staticfiles/
+data/
+backend/data/
 
-# OS
+# Logs
+*.log
+
+# OS & IDE
 .DS_Store
+.vscode/
+.idea/
 
 # Environment
 .env
 .env.local
+.env.*.local
+.env.*
+!.env.example
